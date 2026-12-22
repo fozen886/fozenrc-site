@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OEM / ODM</title>
+<meta name="description" content="Main Product is Fireproof Bag, lipo bag, lipo battery bag, rc light bar.">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<!-- ===== Header ===== -->
+<div class="topbar">
+  <div class="container header">
+    <a href="index.html" class="logo"><img src="assets/img/202012181803212bfa64.jpg" alt="Fozen Electronics"></a>
+    <nav class="nav" id="nav"><a href="index.html" class="">Home</a><a href="about.html" class="">About us</a><a href="products.html" class="">Product Showroom</a><a href="oem.html" class="active">OEM / ODM</a><a href="quote.html" class="">Need A Quote</a><a href="contact.html" class="">Contact us</a></nav>
+    <div class="searchbox">
+      <input type="text" placeholder="Please enter a keyword">
+      <button><i class="fa fa-search"></i> Search</button>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fa fa-bars"></i></button>
+  </div>
+</div>
+
+<section class="pagebanner"><h1>OEM / ODM</h1></section>
+<section class="oempg">
+  <div class="container">
+    <div class="oem-row">
+      <div class="aboutpg-pic"><img src="assets/img/202105071358110140b3.jpg" alt="OEM / ODM"></div>
+      <div>
+        <h2>OEM/ODM Services</h2>
+        <h3>Welcomes all OEM/ODM Projects</h3>
+        <p>We have the experience, capability and R&amp;D resources to make any OEM/ODM projects ! FOZEN is an professional manufacturer for RC Hobby products !</p>
+        <p>Once customer provides us with concept information and detailed specifications, we will notify them of the total cost for design, prototyping and estimated cost per unit before the project begins . FOZEN will work with customers until they are satisfied and all original design requirements are met, and the project performs exactly to customers’ expectations .</p>
+        <p>We maintain stringent quality standards in our manufacturing processes , and ensure products go through rigorous quality checks at every stage of production .</p>
+        <p>All product information is confidential !</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>ADDRESS</h4>
+        <p>{{address}}</p>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <p>Phone： {{phone}}</p>
+        <p>E-mail： {{email}}</p>
+      </div>
+      <div>
+        <h4>NEWS LETTER</h4>
+        <p>E-mail <span style="color:#e00">*</span></p>
+        <form class="nl-row" data-form="newsletter" data-subject="Newsletter subscription">
+          <input type="email" name="email" placeholder="" required aria-label="Email">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">Copyright © 2020 Dongguan Fozen Electronics Co.,Ltd, All Rights Reserved.</div>
+  </div>
+</footer>
+<script>
+/* mobile nav */
+(function(){var h=document.getElementById('hamburger'),n=document.getElementById('nav');if(h&&n)h.addEventListener('click',function(){n.classList.toggle('show')});})();
+/* forms */
+document.querySelectorAll('form.js-demo').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();alert('Thank you! Your message has been sent.');f.reset();});});
+</script>
+
+</body>
+</html>

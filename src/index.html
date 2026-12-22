@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dongguan Fozen Electronics Co.,Ltd</title>
+<meta name="description" content="Main Product is Fireproof Bag, lipo bag, lipo battery bag, rc light bar.">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+:root{
+  --blue:#39C4F1;        /* 编号圆圈亮蓝 */
+  --btn:#5BADE1;         /* 按钮蓝 */
+  --deep:#3D5A98;        /* 深蓝 logo/标题 */
+  --text:#333333;
+  --muted:#888888;
+  --line:#e6e6e6;
+  --light:#f2f2f2;
+  --footer:#2b2b2b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:var(--text);font-size:14px;line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:1200px;max-width:92%;margin:0 auto}
+
+/* ---------- Header ---------- */
+.topbar{background:#fff;border-bottom:1px solid var(--line)}
+.header{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.logo img{height:42px;width:auto}
+.nav{display:flex;align-items:center;gap:26px;flex:1;justify-content:center}
+.nav a{font-size:13px;color:#555;position:relative;padding:28px 0;white-space:nowrap;transition:color .2s}
+.nav a:hover,.nav a.active{color:var(--deep)}
+.nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--btn)}
+.searchbox{display:flex;align-items:center;border:1px solid #ddd;border-radius:3px;overflow:hidden;height:34px;width:210px}
+.searchbox input{flex:1;border:0;outline:0;padding:0 10px;font-size:12px;min-width:0}
+.searchbox button{background:var(--btn);border:0;color:#fff;height:100%;padding:0 12px;cursor:pointer;font-size:12px}
+.searchbox button:hover{opacity:.9}
+.hamburger{display:none;background:none;border:0;font-size:22px;color:var(--deep);cursor:pointer}
+
+/* ---------- Banner ---------- */
+.banner{position:relative;width:100%;aspect-ratio:1920/650;overflow:hidden;background:#eef5f8}
+.banner-slides{position:relative;width:100%;height:100%}
+.banner-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.banner-slide.active{opacity:1}
+.banner-slide img{width:100%;height:100%;object-fit:cover}
+.banner-txt{position:absolute;left:8%;top:50%;transform:translateY(-50%);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2;max-width:420px}
+.banner-txt h2{font-size:34px;line-height:1.2;margin-bottom:14px;font-weight:700}
+.banner-txt p{font-size:15px;opacity:.95}
+.b-dot{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:3}
+.b-dot button{width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer}
+.b-dot button.active{background:var(--btn);border-color:var(--btn)}
+
+/* section title */
+.sec-title{text-align:center;font-size:26px;color:#444;font-weight:400;margin-bottom:36px;letter-spacing:1px}
+
+/* ---------- Products ---------- */
+.products{padding:58px 0 50px;position:relative}
+.prod-wrap{position:relative;padding:0 30px}
+.prod-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.prod-card{text-align:center;display:block;color:inherit}
+.prod-card .pic{height:170px;background:#fff;border:1px solid #f0f0f0;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden;transition:box-shadow .2s}
+.prod-card .pic img{max-height:100%;max-width:100%;object-fit:contain;transition:transform .3s}
+.prod-card:hover .pic{box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.prod-card:hover .pic img{transform:scale(1.05)}
+.prod-card h3{font-size:12px;line-height:1.5;color:#555;font-weight:400;margin-top:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.arrow{position:absolute;top:90px;width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;color:#999;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.arrow:hover{border-color:var(--btn);color:var(--btn)}
+.arrow.prev{left:-6px}.arrow.next{right:-6px}
+
+/* ---------- About ---------- */
+.about{background:var(--light);padding:60px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:0;align-items:stretch;min-height:400px}
+.about-intro{background:#fff;padding:46px 34px;display:flex;flex-direction:column;justify-content:center}
+.about-intro h2{font-size:24px;color:#444;font-weight:500;line-height:1.35;margin-bottom:20px}
+.about-intro p{font-size:13px;color:#888;line-height:1.9;margin-bottom:18px}
+.about-intro a{color:var(--btn);font-size:13px;display:inline-block;margin-top:4px}
+.about-intro a:hover{text-decoration:underline}
+.about-pic{background:#fff;padding:14px;display:flex;align-items:center;justify-content:center}
+.about-pic img{max-height:100%;object-fit:contain}
+.advantage{padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.adv-item{display:flex;align-items:center;gap:14px}
+.adv-num{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-style:italic;font-weight:600;flex-shrink:0}
+.adv-item p{font-size:13px;color:#777;line-height:1.5}
+
+/* ---------- News ---------- */
+.news{padding:60px 0;text-align:center;min-height:240px}
+.news .sec-title{margin-bottom:20px}
+.news-empty{color:#999;font-size:13px;padding:30px 0}
+
+/* ---------- Slogan ---------- */
+.slogan{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#fff}
+.slogan-pic{background:#fff;padding:20px 6% 20px 0;display:flex;justify-content:center}
+.slogan-pic img{max-width:100%;max-height:420px;object-fit:contain}
+.slogan-text{background:var(--light);padding:70px 8%}
+.slogan-text .lead{font-style:italic;color:#666;font-size:16px;margin-bottom:10px}
+.slogan-text h2{font-size:28px;color:#444;font-weight:500;line-height:1.4;margin-bottom:12px}
+.slogan-text .sub{color:#999;font-size:14px;margin-bottom:28px}
+.btn{display:inline-block;background:var(--btn);color:#fff;border:0;padding:12px 30px;font-size:14px;cursor:pointer;border-radius:2px}
+.btn:hover{opacity:.9}
+
+/* ---------- Contact ---------- */
+.contact{padding:66px 0 70px}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
+.contact-form{background:var(--light);padding:38px 40px}
+.form-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.form-row label{width:56px;text-align:right;font-size:13px;color:#666;flex-shrink:0}
+.form-row label .req{color:#e00}
+.form-row input,.form-row textarea{flex:1;border:1px solid #ddd;padding:10px 12px;font-size:13px;outline:none;border-radius:2px;background:#fff}
+.form-row input:focus,.form-row textarea:focus{border-color:var(--btn)}
+.form-row textarea{height:110px;resize:vertical}
+.form-submit{margin-left:72px}
+.contact-info h3{color:var(--btn);font-size:20px;font-weight:500;margin-bottom:16px;position:relative;padding-bottom:12px}
+.contact-info h3::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:3px;background:var(--btn)}
+.info-item{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #eee}
+.info-item img{width:22px;height:22px;object-fit:contain;margin-top:2px}
+.info-item p{font-size:13px;color:#777;line-height:1.6}
+.social{display:flex;gap:10px;padding:22px 0 0}
+.social a{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;color:#aaa;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s}
+.social a:hover{border-color:var(--btn);color:var(--btn)}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--footer);color:#ccc;padding:52px 0 44px}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:60px}
+.footer h4{font-size:14px;color:#fff;margin-bottom:18px;font-weight:600}
+.footer p{font-size:12px;color:#999;line-height:1.9;margin-bottom:6px}
+.footer .nl-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;max-width:260px}
+.footer .form-msg{flex-basis:100%;margin:6px 0 0;font-size:11px}
+.footer .form-msg.ok{color:#8de0a0}
+.footer .form-msg.err{color:#ff9b9b}
+.footer .nl-row input{flex:1;background:#3a3a3a;border:1px solid #444;color:#fff;padding:9px 10px;font-size:12px;outline:none;border-radius:2px}
+.footer .nl-row button{background:var(--btn);border:0;color:#fff;padding:0 16px;font-size:12px;cursor:pointer;border-radius:2px}
+.footer-bottom{text-align:center;font-size:12px;color:#777;border-top:1px solid #3a3a3a;margin-top:40px;padding-top:22px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:980px){
+  .nav{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:10px 0;box-shadow:0 6px 14px rgba(0,0,0,.08);z-index:20}
+  .nav.show{display:flex}
+  .nav a{padding:12px 24px;width:100%}
+  .nav a.active::after{display:none}
+  .hamburger{display:block}
+  .header{position:relative}
+  .searchbox{margin-left:auto;width:160px}
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:0}
+  .about-intro,.about-pic,.advantage{padding:34px}
+  .slogan{grid-template-columns:1fr}
+  .slogan-pic{padding:20px}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:600px){
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .banner{aspect-ratio:auto;height:200px}
+  .banner-slide img{object-fit:cover}
+  .banner-txt h2{font-size:24px}
+  .form-row{flex-direction:column;align-items:stretch;gap:6px}
+  .form-row label{text-align:left;width:auto}
+  .form-submit{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<div class="topbar">
+  <div class="container header">
+    <a href="index.html" class="logo"><img src="assets/img/202012181803212bfa64.jpg" alt="Fozen Electronics"></a>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About us</a>
+      <a href="products.html">Product Showroom</a>
+      <a href="oem.html">OEM / ODM</a>
+      <a href="quote.html">Need A Quote</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+    <div class="searchbox">
+      <input type="text" placeholder="Search">
+      <button><i class="fa fa-search"></i> Search</button>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fa fa-bars"></i></button>
+  </div>
+</div>
+
+<!-- ===== Banner ===== -->
+<section class="banner" id="home">
+  <div class="banner-slides">
+    <div class="banner-slide active"><img src="assets/img/20220419154937200272.jpg" alt="XT60 Series"></div>
+    <div class="banner-slide"><img src="assets/img/202408091032053b88e7.jpg" alt="RC Upgrade Part"></div>
+    <div class="banner-slide"><img src="assets/img/202103181047306d8531.jpg" alt="Fireproof Bag for RC Lipo Battery"></div>
+  </div>
+  <div class="b-dot">
+    <button class="active" data-i="0"></button>
+    <button data-i="1"></button>
+    <button data-i="2"></button>
+  </div>
+</section>
+
+<!-- ===== Products ===== -->
+<section class="products" id="products">
+  <div class="container">
+    <h2 class="sec-title">Product</h2>
+    <div class="prod-wrap">
+      <button class="arrow prev" id="pPrev"><i class="fa fa-angle-left"></i></button>
+      <div class="prod-grid" id="prodGrid"></div>
+      <button class="arrow next" id="pNext"><i class="fa fa-angle-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-intro">
+        <h2>Dongguan Fozen<br>Electronics Co.,Ltd</h2>
+        <p>conveniently located in Changan Town, Dongguan City, Guangdong Province, China . We mainly produce consumer electric product . Only need one of your ideas ，We can design the products you need .</p>
+        <a href="about.html">View details</a>
+      </div>
+      <div class="about-pic"><img src="assets/img/202408091039371a2ab0.jpg" alt="products"></div>
+      <div class="advantage">
+        <div class="adv-item"><div class="adv-num">01</div><p>Competitive Advantage Products.</p></div>
+        <div class="adv-item"><div class="adv-num">02</div><p>Change FREE New Products in case of Bad Quality .</p></div>
+        <div class="adv-item"><div class="adv-num">03</div><p>Payment By PAYPAL ; Bank Transfer etc .</p></div>
+        <div class="adv-item"><div class="adv-num">04</div><p>FREE Sample OFFER &amp; SMALL Order Welcome .</p></div>
+        <div class="adv-item"><div class="adv-num">05</div><p>After Sale Service 24 * 7</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== News ===== -->
+<section class="news">
+  <div class="container">
+    <h2 class="sec-title">News</h2>
+    <div class="news-empty">No data</div>
+  </div>
+</section>
+
+<!-- ===== Slogan ===== -->
+<section class="slogan">
+  <div class="slogan-pic"><img src="assets/img/20240809104443b72cce.jpg" alt="RC tires"></div>
+  <div class="slogan-text">
+    <div class="lead">We always adhere to the</div>
+    <h2>quality, quantity, security effectiveness,</h2>
+    <div class="sub">wanted stability, realistic and innovation</div>
+    <a href="contact.html" class="btn">Contact us</a>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-form">
+        <form id="msgForm">
+          <div class="form-row"><label>Name</label><input type="text" name="name"></div>
+          <div class="form-row"><label>E-mail <span class="req">*</span></label><input type="email" name="email" required></div>
+          <div class="form-row"><label>Message</label><textarea name="message"></textarea></div>
+          <div class="form-submit"><button type="submit" class="btn">Submit</button></div>
+        </form>
+      </div>
+      <div class="contact-info">
+        <h3>Contact</h3>
+        <div class="info-item">
+          <img src="assets/img/20200426113155352.png" alt="">
+          <p>{{address}}</p>
+        </div>
+        <div class="info-item">
+          <img src="assets/img/20200426113416335.png" alt="">
+          <p>{{phone}}</p>
+        </div>
+        <div class="info-item">
+          <img src="assets/img/2020042611390736.png" alt="">
+          <p>{{email}}</p>
+        </div>
+        <div class="social">
+          <a href="#"><i class="fa fa-facebook"></i></a>
+          <a href="#"><i class="fa fa-linkedin"></i></a>
+          <a href="#"><i class="fa fa-weixin"></i></a>
+          <a href="#"><i class="fa fa-twitter"></i></a>
+          <a href="#"><i class="fa fa-pinterest"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>ADDRESS</h4>
+        <p>{{address}}</p>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <p>Phone： {{phone}}</p>
+        <p>E-mail： {{email}}</p>
+      </div>
+      <div>
+        <h4>NEWS LETTER</h4>
+        <p>E-mail <span style="color:#e00">*</span></p>
+        <form class="nl-row" data-form="newsletter" data-subject="Newsletter subscription">
+          <input type="email" name="email" placeholder="" required aria-label="Email">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">Copyright © 2020 Dongguan Fozen Electronics Co.,Ltd, All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* ---- Banner carousel ---- */
+(function(){
+  const slides=[...document.querySelectorAll('.banner-slide')];
+  const dots=[...document.querySelectorAll('.b-dot button')];
+  let i=0;
+  function show(n){i=n;slides.forEach((s,k)=>s.classList.toggle('active',k===n));dots.forEach((d,k)=>d.classList.toggle('active',k===n));}
+  dots.forEach((d,k)=>d.addEventListener('click',()=>show(k)));
+  setInterval(()=>show((i+1)%slides.length),4500);
+})();
+
+/* ---- Products data & carousel ---- */
+/*PRODUCTS_START*/
+/*PRODUCTS_END*/
+const grid=document.getElementById('prodGrid');
+products.forEach(([t,img,link])=>{
+  const c=document.createElement('a');c.className='prod-card';c.href=link;
+  c.innerHTML='<div class="pic"><img src="assets/img/'+img+'" alt="'+t.replace(/"/g,'')+'" loading="lazy"></div><h3>'+t+'</h3>';
+  grid.appendChild(c);
+});
+let start=0;
+function perPage(){return window.innerWidth<=600?2:window.innerWidth<=980?3:5;}
+function render(){[...grid.children].forEach((c,k)=>c.style.display=(k>=start&&k<start+perPage())?'':'none');}
+document.getElementById('pPrev').addEventListener('click',()=>{start=Math.max(0,start-perPage());render();});
+document.getElementById('pNext').addEventListener('click',()=>{start=Math.min(products.length-perPage(),start+perPage());render();});
+window.addEventListener('resize',render);render();
+
+/* ---- Mobile nav ---- */
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('nav').classList.toggle('show'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelectorAll('#nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
+  document.getElementById('nav').classList.remove('show');
+}));
+/* ---- Form ---- */
+document.getElementById('msgForm').addEventListener('submit',e=>{e.preventDefault();alert('Thank you! Your message has been sent.');e.target.reset();});
+</script>
+</body>
+</html>

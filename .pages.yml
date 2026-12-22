@@ -1,0 +1,91 @@
+# Pages CMS 配置（app.pagescms.org 读取此文件生成后台表单）
+# 说明文档：https://pagescms.org/docs/
+
+media:
+  # 上传的图片保存到仓库的 src/assets/img/，写入内容时的路径前缀为 /assets/img
+  input: src/assets/img
+  output: /assets/img
+
+content:
+  # ---------- 产品 ----------
+  - name: products
+    label: 产品 Products
+    type: collection
+    path: data/products
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, order, cover]
+      primary: title
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: 产品名称
+        type: string
+        required: true
+      - name: order
+        label: 排序（数字小的排前面）
+        type: number
+        default: 50
+      - name: category
+        label: 产品类目（决定产品列表页左侧筛选归到哪一类）
+        type: select
+        default: RC Accessories
+        options:
+          values:
+            - Lipo Bag / Fireproof Bag
+            - RC LED Light System
+            - RC Upgrade Part
+            - RC Tool
+            - RC Accessories
+            - RC Connector
+            - RC Charger Adapter
+            - RC wheel & tire
+            - silicone wire
+            - SCX24
+            - TRX4-M Upgrade Part
+            - MN Upgrade parts
+            - MJX Upgrade parts
+            - SCX30
+      - name: cover
+        label: 封面图（首页轮播 + 产品列表用）
+        type: image
+        required: true
+      - name: gallery
+        label: 详情页大图（可多张，第一张为主图）
+        type: image
+        list: true
+        required: true
+      - name: description
+        label: 产品详情描述
+        type: rich-text
+
+  # ---------- 站点设置 ----------
+  - name: settings
+    label: 站点设置（电话 / 邮箱 / 地址）
+    type: file
+    path: data/settings.json
+    fields:
+      - name: siteName
+        label: 公司 / 站点名称
+        type: string
+      - name: phone
+        label: 电话
+        type: string
+      - name: email
+        label: 邮箱
+        type: string
+      - name: address
+        label: 地址
+        type: text
+      - name: siteUrl
+        label: 正式网址（例如 https://www.example.com，用于生成 sitemap）
+        type: string
+      - name: formQuote
+        label: 询价表单接口（Need A Quote 页面；粘贴 Formspree 的 https://formspree.io/f/xxxx 地址）
+        type: string
+        description: 留空时表单为演示模式（只弹提示、不发邮件）。填上后提交的询价会发到你在 Formspree 绑定的邮箱。
+      - name: formContact
+        label: 联系表单接口（Contact us 页面 + 页脚订阅栏）
+        type: string
+        description: 同样粘贴 Formspree 地址；可与询价表单用同一个，也可以分开统计。

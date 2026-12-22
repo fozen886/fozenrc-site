@@ -1,0 +1,12 @@
+{
+  "name": "fozen-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site built from data/ (products + settings) for Cloudflare Pages",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "marked": "^18.4.2"
+  }
+}
