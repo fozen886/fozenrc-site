@@ -29,6 +29,40 @@ const esc = (s) =>
 
 const siteUrl = String(settings.siteUrl || '').replace(/\/+$/, '');
 
+/* ---------------- SEO：面向海外搜索引擎的标题 / 描述 / 关键词 ---------------- */
+const SEO_KEYWORDS =
+  'RC upgrade parts, lipo bag, fireproof bag, lipo battery safe bag, SCX24 upgrade parts, TRX4-M upgrade parts, RC LED light bar, RC connector XT60 XT90, RC tool kit, silicone wire, OEM ODM RC parts, China RC parts manufacturer';
+const SEO_PAGES = {
+  'index.html': {
+    title: 'RC Upgrade Parts, Lipo Fireproof Bag & RC Accessories Manufacturer | Fozen',
+    desc: 'Dongguan Fozen Electronics manufactures RC upgrade parts (SCX24, TRX4-M, MN, MJX, SCX30), lipo fireproof bags, RC LED light systems, connectors & tools. Wholesale and OEM/ODM from China.',
+  },
+  'products.html': {
+    title: 'RC Parts & Accessories Wholesale | 500+ RC Upgrade Parts, Lipo Bags & Tools - Fozen',
+    desc: 'Browse 500+ RC parts from Dongguan Fozen Electronics: lipo fireproof bags, SCX24 / TRX4-M / MN / MJX / SCX30 upgrade parts, RC LED lights, connectors, chargers and tools. Factory-direct wholesale & OEM/ODM.',
+  },
+  'about.html': {
+    title: 'About Us | Dongguan Fozen Electronics - RC Parts Manufacturer',
+    desc: 'Dongguan Fozen Electronics is a China RC parts manufacturer with 10 CNC machines and 5 connector production lines, producing lipo fireproof bags, RC upgrade parts, tools and OEM/ODM accessories.',
+  },
+  'oem.html': {
+    title: 'OEM / ODM RC Parts Manufacturing | Dongguan Fozen Electronics',
+    desc: 'Custom OEM/ODM manufacturing for RC upgrade parts, lipo fireproof bags, connectors and RC accessories. 10 CNC machines, 5 connector lines, factory-direct from Dongguan, China.',
+  },
+  'quote.html': {
+    title: 'Request a Quote | RC Parts Wholesale & OEM/ODM - Fozen',
+    desc: 'Get a factory-direct quote for RC upgrade parts, lipo fireproof bags, RC LED lights, connectors and tools. Send your inquiry to Dongguan Fozen Electronics; we reply within 24 hours.',
+  },
+  'contact.html': {
+    title: 'Contact Us | Dongguan Fozen Electronics - RC Parts Supplier',
+    desc: 'Contact Dongguan Fozen Electronics for RC parts wholesale, OEM/ODM and customization: lipo fireproof bags, SCX24 / TRX4-M upgrade parts, RC LED lights, connectors and tools.',
+  },
+  'news.html': {
+    title: 'News & RC Guides | Dongguan Fozen Electronics',
+    desc: 'Product updates, RC upgrade guides and wholesale news from Dongguan Fozen Electronics - lipo fireproof bags, SCX24 / TRX4-M upgrade parts, RC LED lights and more.',
+  },
+};
+
 /* 类目与分页设置：类目顺序与原站一致，新增未知类目会自动追加到侧栏末尾 */
 const CATEGORIES = [
   'Lipo Bag / Fireproof Bag',
@@ -48,8 +82,14 @@ const CATEGORIES = [
 ];
 const PAGE_SIZE = 9;
 
-/* ---------------- 写页面（填了 siteUrl 时自动补 canonical / og 标签） ---------------- */
-function writePage(file, html) {
+/* ---------------- 写页面（注入 SEO 标题/描述/关键词，填了 siteUrl 时补 canonical / og 标签） ---------------- */
+function writePage(file, html, seo) {
+  const meta = seo || SEO_PAGES[file];
+  if (meta) {
+    if (meta.title) html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`);
+    if (meta.desc) html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(meta.desc)}">`);
+  }
+  html = html.replace('</head>', `<meta name="keywords" content="${esc(SEO_KEYWORDS)}">\n</head>`);
   if (siteUrl) {
     const url = siteUrl + '/' + (file === 'index.html' ? '' : file);
     const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
@@ -237,7 +277,22 @@ ${detailJs}`;
   html = html
     .replace(/\{\{PAGE_TITLE\}\}/g, esc((p.title || 'Product') + ' - ' + (settings.siteName || '')))
     .replace('{{MAIN}}', mainHtml);
-  writePage(p.slug + '.html', html);
+  // 每个产品页独立描述：截断过长产品名，控制在搜索引擎友好长度
+  const catName = String(p.category || 'RC Accessories').trim();
+  const rawTitle = String(p.title || 'RC Part').trim();
+  // 若标题已补上类目词，则不再重复拼接，并按词边界截断，避免截出半个词
+  const appendedCat = /\s-\s(RC Upgrade Parts|RC Tool|RC Accessories|RC Charger Adapter|RC Wheels & Tires)$/i.test(rawTitle);
+  const limit = appendedCat ? 150 : 110;
+  let shortName = rawTitle;
+  if (shortName.length > limit) {
+    shortName = shortName.slice(0, limit);
+    if (appendedCat) shortName = shortName.replace(/\s+\S*$/, '');
+  }
+  const detailDesc =
+    shortName +
+    (appendedCat ? '' : ' - ' + catName) +
+    '. Factory-direct wholesale & OEM/ODM from Dongguan Fozen Electronics, China. Inquiry welcome.';
+  writePage(p.slug + '.html', html, { desc: detailDesc });
 }
 
 // 6. robots.txt / sitemap.xml（填了 siteUrl 才生成 sitemap）
