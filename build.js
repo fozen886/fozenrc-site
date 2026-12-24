@@ -105,6 +105,19 @@ function writePage(file, html, seo) {
       .join('\n');
     html = html.replace('</head>', tags + '\n</head>');
   }
+  // 搜索框改成真正的 GET 表单：提交后带关键词跳到 products.html
+  html = html.replace(
+    /<div class="searchbox">([\s\S]*?)<\/div>/,
+    '<form class="searchbox" action="products.html" method="get">$1</form>'
+  );
+  html = html.replace(
+    /(<form class="searchbox"[^>]*>[\s\S]*?<input)([^>]*)(>)/,
+    '$1$2 name="q"$3'
+  );
+  html = html.replace(
+    /(<form class="searchbox"[^>]*>[\s\S]*?<button)([^>]*)(>)/,
+    '$1$2 type="submit"$3'
+  );
   // 注入表单接口配置 + 表单脚本（所有页面统一带上）
   const formsCfg =
     `<script>window.SITE_FORMS=${JSON.stringify({

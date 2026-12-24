@@ -9,10 +9,19 @@
   var pageSize = Number(grid.getAttribute('data-page-size')) || 9;
   var cat = 'all';
   var page = 1;
+  var kw = '';
 
   function decoded(v) {
     try { return decodeURIComponent(v || ''); } catch (e) { return v || ''; }
   }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function readQuery() {
+    var m = location.search.match(/[?&]q=([^&]*)/);
+    kw = m ? decoded(m[1].replace(/\+/g, ' ')).trim() : '';
+  }
+  readQuery();
 
   function readHash() {
     var h = location.hash.replace(/^#/, '');
@@ -27,15 +36,37 @@
 
   function writeHash() {
     var q = 'cat=' + encodeURIComponent(cat) + '&page=' + page;
-    history.replaceState(null, '', location.pathname + '#' + q);
+    var search = kw ? '?q=' + encodeURIComponent(kw) : '';
+    history.replaceState(null, '', location.pathname + search + '#' + q);
   }
 
   function apply() {
+    var needle = kw.toLowerCase();
     var visible = cards.filter(function (c) {
-      return cat === 'all' || c.getAttribute('data-cat') === cat;
+      var catOk = cat === 'all' || c.getAttribute('data-cat') === cat;
+      var textOk = !needle || (c.textContent || '').toLowerCase().indexOf(needle) !== -1 ||
+        (c.getAttribute('data-cat') || '').toLowerCase().indexOf(needle) !== -1;
+      return catOk && textOk;
     });
     var pages = Math.max(1, Math.ceil(visible.length / pageSize));
     if (page > pages) page = pages;
+
+    // 搜索结果提示条
+    var notice = document.getElementById('searchNotice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'searchNotice';
+      notice.style.cssText = 'margin:0 0 16px;padding:10px 14px;background:#eef6ff;border-left:3px solid #2563eb;font-size:13px;color:#1e3a8a;';
+      grid.parentNode.insertBefore(notice, grid);
+    }
+    if (kw) {
+      notice.style.display = '';
+      notice.innerHTML = 'Search results for "<b>' + esc(kw) + '</b>" — ' + visible.length +
+        ' product' + (visible.length === 1 ? '' : 's') +
+        ' &nbsp;<a href="products.html" style="color:#2563eb;text-decoration:underline;">Clear search</a>';
+    } else {
+      notice.style.display = 'none';
+    }
 
     cards.forEach(function (c) { c.style.display = 'none'; });
     visible.slice((page - 1) * pageSize, page * pageSize).forEach(function (c) {
@@ -89,7 +120,9 @@
       if (!empty) {
         empty = document.createElement('div');
         empty.className = 'plist-empty';
-        empty.textContent = 'No products in this category yet. Please check back later.';
+        empty.textContent = kw
+        ? 'No products matching "' + kw + '". Try another keyword or clear the search.'
+        : 'No products in this category yet. Please check back later.';
         grid.appendChild(empty);
       }
       empty.style.display = '';
