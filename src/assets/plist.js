@@ -142,6 +142,9 @@
   nav.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-cat]');
     if (!a) return;
+    // 指向独立类目页（cat-xxx.html）时，正常跳转，不拦截
+    var href = a.getAttribute('href') || '';
+    if (href && /cat-.*\.html/.test(href)) return;
     e.preventDefault();
     cat = a.getAttribute('data-cat');
     page = 1;
