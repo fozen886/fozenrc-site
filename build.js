@@ -462,10 +462,6 @@ for (const cat of catPages) {
   const faqHtml = CAT_FAQ.map(
     ([q, a]) => `<details style="border:1px solid #eee;padding:12px 16px;margin-bottom:10px;background:#fff"><summary style="cursor:pointer;font-weight:600;color:#1a4b66;font-size:14px">${esc(q)}</summary><p style="margin:10px 0 0;color:#555;font-size:13px;line-height:1.7">${esc(a)}</p></details>`
   ).join('');
-  const introHtml =
-    `<div style="max-width:960px;margin:0 auto 8px;color:#555;font-size:14px;line-height:1.8">${esc(info.intro)}</div>` +
-    `<div style="max-width:960px;margin:0 auto 26px;font-size:13px;color:#888">Showing <b>${catProducts.length}</b> products in <b>${esc(cat)}</b> · Factory-direct wholesale &amp; OEM/ODM <a href="quote.html" style="color:var(--btn);text-decoration:underline">Request a quote</a></div>`;
-
   let html = applyTokens(catPageTpl);
   // 替换 banner
   html = html.replace(
@@ -477,7 +473,7 @@ for (const cat of catPages) {
   html = html.replace('class="plist-items"', `class="plist-items" data-page-size="${PAGE_SIZE}"`);
   html = html.replace(
     '<!--PRODUCTS_GRID-->',
-    introHtml + cardsHtml +
+    cardsHtml +
       `<div style="grid-column:1/-1;margin-top:36px"><h2 style="font-size:18px;color:#1a4b66;margin:0 0 14px">Frequently Asked Questions</h2>${faqHtml}</div>`
   );
   // 类目页用独立分页脚本，移除 plist.js 的 cat 筛选逻辑以免冲突
