@@ -273,18 +273,13 @@ function writePage(file, html, seo) {
     /(<form class="searchbox"[^>]*>[\s\S]*?<button)([^>]*)(>)/,
     '$1$2 type="submit"$3'
   );
-  // 弹窗模式：以 ?fp=1 在内嵌窗口打开时，直接隐藏站点外层导航与页脚，避免闪烁
-  const popupHead =
-    `<script>(function(){if(/[?&]fp=1(?:&|$)/.test(location.search)){document.documentElement.className+=' fp-popup';var s=document.createElement('style');s.textContent='.fp-popup .topbar,.fp-popup .footer,.fp-popup .breadcrumb,.fp-popup .pagebanner{display:none!important}.fp-popup body{background:#fff!important}.fp-popup .detail{padding:14px 0 30px!important}.fp-popup .detail-top{gap:24px!important}.fp-popup .detail-pics .main{height:320px!important}.fp-popup .detail-body{margin-top:28px!important}';document.head.appendChild(s);}})();</script>\n`;
-  html = html.replace('</head>', popupHead + '</head>');
   // 注入表单接口配置 + 表单脚本（所有页面统一带上）
   const formsCfg =
     `<script>window.SITE_FORMS=${JSON.stringify({
       quote: String(settings.formQuote || '').trim(),
       contact: String(settings.formContact || '').trim(),
     })};window.SITE_EMAIL=${JSON.stringify(String(settings.email || ''))};</script>\n` +
-    `<script src="assets/forms.js" defer></script>\n` +
-    `<script src="assets/popup.js" defer></script>\n`;
+    `<script src="assets/forms.js" defer></script>\n`;
   html = html.replace('</body>', formsCfg + '</body>');
   fs.writeFileSync(path.join(DIST, file), html);
 }
@@ -352,6 +347,8 @@ for (const name of staticPages) {
       /\/\*PRODUCTS_START\*\/[\s\S]*?\/\*PRODUCTS_END\*\//,
       '/*PRODUCTS_START*/\nconst products=' + JSON.stringify(rows) + ';\n/*PRODUCTS_END*/'
     );
+    // 首页产品卡片也新开页面打开完整详情页
+    html = html.replace("c.className='prod-card';c.href=link;", "c.className='prod-card';c.href=link;c.target='_blank';c.rel='noopener';");
   }
   writePage(name, html);
 }
@@ -362,7 +359,7 @@ plist = applyTokens(plist);
 const cards = products
   .map(
     (p) =>
-      `<a class="plist-card" data-cat="${esc(p.category || 'RC Accessories')}" href="${p.slug}.html"><div class="pic"><img src="${imgPath(
+      `<a class="plist-card" data-cat="${esc(p.category || 'RC Accessories')}" href="${p.slug}.html" target="_blank" rel="noopener"><div class="pic"><img src="${imgPath(
         p.cover
       )}" alt="${esc(p.title)}" loading="lazy"></div><h3>${esc(p.title)}</h3></a>`
   )
@@ -447,7 +444,7 @@ for (const cat of catPages) {
   const cardsHtml = catProducts
     .map(
       (p) =>
-        `<a class="plist-card" data-cat="${esc(cat)}" href="${p.slug}.html"><div class="pic"><img src="${imgPath(
+        `<a class="plist-card" data-cat="${esc(cat)}" href="${p.slug}.html" target="_blank" rel="noopener"><div class="pic"><img src="${imgPath(
           p.cover
         )}" alt="${esc(p.title)}" loading="lazy"></div><h3>${esc(p.title)}</h3></a>`
     )
