@@ -89,3 +89,7 @@ content:
         label: 联系表单接口（Contact us 页面 + 页脚订阅栏）
         type: string
         description: 同样粘贴 Formspree 地址；可与询价表单用同一个，也可以分开统计。
+      - name: ga4Id
+        label: Google Analytics 4 统计 ID（选填，例如 G-XXXXXXXXXX）
+        type: string
+        description: 在 Google Analytics 4 免费开通后填入 G 开头的衡量 ID，保存后全站自动启用流量统计；留空则不启用。

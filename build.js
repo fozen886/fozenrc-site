@@ -82,14 +82,128 @@ const CATEGORIES = [
 ];
 const PAGE_SIZE = 9;
 
-/* ---------------- 写页面（注入 SEO 标题/描述/关键词，填了 siteUrl 时补 canonical / og 标签） ---------------- */
+/* ---------------- 14 个独立类目页：专属 SEO 文案 + 英文介绍（面向 B2B 采购） ---------------- */
+const CAT_SLUG = {
+  'Lipo Bag / Fireproof Bag': 'lipo-bag-fireproof-bag',
+  'RC LED Light System': 'rc-led-light-system',
+  'RC Upgrade Part': 'rc-upgrade-part',
+  'RC Tool': 'rc-tool',
+  'RC Accessories': 'rc-accessories',
+  'RC Connector': 'rc-connector',
+  'RC Charger Adapter': 'rc-charger-adapter',
+  'RC wheel & tire': 'rc-wheel-tire',
+  'silicone wire': 'silicone-wire',
+  'SCX24': 'scx24',
+  'TRX4-M Upgrade Part': 'trx4-m-upgrade-part',
+  'MN Upgrade parts': 'mn-upgrade-parts',
+  'MJX Upgrade parts': 'mjx-upgrade-parts',
+  'SCX30': 'scx30',
+};
+function catSlug(c) {
+  return CAT_SLUG[c] || String(c).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+const CAT_SEO = {
+  'Lipo Bag / Fireproof Bag': {
+    title: 'Lipo Fireproof Bag & Battery Safe Bag Wholesale | Manufacturer - Fozen',
+    desc: 'Factory-direct lipo fireproof bags, explosionproof battery safe bags and fire resistant charging bags. Wholesale & OEM/ODM from Dongguan Fozen Electronics, China.',
+    keywords: 'lipo bag, fireproof lipo bag, lipo battery safe bag, explosionproof battery bag, fire resistant charging bag, RC battery bag wholesale, OEM lipo bag',
+    intro: 'Dongguan Fozen Electronics manufactures fireproof lipo battery bags, explosionproof charging safety bags and fire resistant e-scooter storage bags for RC hobbyists, drone pilots and e-mobility users. Made with silicone-coated fiberglass and double-stitched heat-resistant seams, our bags help contain thermal runaway during charging, storage and transport. We supply hobby shops, distributors and OEM/ODM brands worldwide at factory-direct prices.',
+  },
+  'RC LED Light System': {
+    title: 'RC LED Light Bar & Light System Wholesale | OEM - Fozen',
+    desc: 'Wholesale RC LED light bars, headlights, tail lights and rock lights for RC crawlers and trucks. Factory-direct OEM/ODM from Dongguan Fozen Electronics.',
+    keywords: 'RC LED light bar, RC rock lights, RC crawler headlights, RC LED light system, RC truck lights wholesale, OEM RC LED',
+    intro: 'Light up your RC crawler, truck or scale model with Fozen RC LED light systems. We produce LED light bars, headlights, tail lights, roof light bars and rock lights designed for 1/8, 1/10, 1/18 and 1/24 scale vehicles, with plug-and-play connectors for popular platforms. All units are quality tested and available for wholesale, distribution and OEM/ODM customization.',
+  },
+  'RC Upgrade Part': {
+    title: 'RC Upgrade Parts Wholesale | CNC Aluminum & Brass Hop-Ups - Fozen',
+    desc: 'Factory-direct RC upgrade parts: CNC aluminum, brass and alloy hop-ups for crawlers and trucks. 10 CNC machines, wholesale & OEM/ODM from China.',
+    keywords: 'RC upgrade parts, CNC aluminum RC parts, brass RC hop ups, RC metal upgrade parts, RC tuning parts wholesale, OEM RC parts',
+    intro: 'Upgrade performance and durability with Fozen precision CNC RC parts. Backed by 10 in-house CNC machines, we manufacture aluminum, brass and alloy hop-up parts including steering knuckles, axle housings, shock mounts, wheel hubs, skid plates and brackets. Tight tolerances, anodized finishes and strict QC make our parts a reliable choice for RC retailers, distributors and private-label brands.',
+  },
+  'RC Tool': {
+    title: 'RC Tools & Workstation Wholesale | Hex Drivers, Wrenches - Fozen',
+    desc: 'Wholesale RC tools: hex drivers, nut drivers, pliers, shock tools, car stands and workstations. Factory-direct OEM/ODM from Dongguan Fozen Electronics.',
+    keywords: 'RC tool kit, RC hex driver, RC nut driver, RC car stand, RC workstation, RC pliers wholesale, OEM RC tools',
+    intro: 'Equip your RC bench with Fozen professional tools. Our range covers hex and nut drivers, wheel wrenches, shock and differential tools, pliers and cutters, body reamers, car stands, balancing platforms and complete workstations. Built from hardened steel and precision machined for repeat workshop use, all tools are available at wholesale pricing with custom logo and packaging options.',
+  },
+  'RC Accessories': {
+    title: 'RC Accessories & Spare Parts Wholesale | Factory-Direct - Fozen',
+    desc: 'Browse 100+ RC accessories and spare parts: hooks, straps, decals, mounts, bags and scale details. Wholesale & OEM/ODM from Dongguan Fozen Electronics.',
+    keywords: 'RC accessories, RC spare parts, RC crawler accessories, RC scale details, RC parts wholesale, OEM RC accessories',
+    intro: 'Fozen supplies a broad catalog of RC accessories and scale detail parts for crawlers, buggies, trucks and drones. From tow hooks, roof racks and tie-down straps to mounting brackets, protective bags and decorative parts, our accessories are designed for fitment across popular 1/8, 1/10, 1/16, 1/18 and 1/24 models. Ideal for hobby shops and distributors looking for a one-stop wholesale supplier.',
+  },
+  'RC Connector': {
+    title: 'RC Connectors Wholesale | XT60, XT90, EC3, Deans, T-Plug - Fozen',
+    desc: 'Factory-direct RC battery connectors: XT60, XT90, XT30, EC3, EC5, EC8, Deans, T-Plug and panel mounts. 5 connector lines, OEM/ODM from China.',
+    keywords: 'XT60 connector, XT90 connector, EC3 connector, Deans plug, T plug, RC battery connector wholesale, OEM RC connectors',
+    intro: 'Power your RC builds with Fozen high-current battery connectors. With 5 dedicated connector production lines, we manufacture XT60, XT90, XT30, EC3, EC5, EC8, T-Plug / Deans and panel-mount connectors in male and female versions, using gold-plated contacts and high-temperature nylon housings. Consistent crimp quality and low resistance make them a trusted choice for OEM packs, distributors and RC factories.',
+  },
+  'RC Charger Adapter': {
+    title: 'RC Charger Adapters & Charging Cables Wholesale | Fozen',
+    desc: 'Wholesale RC charger adapters, charging cables and balance leads for XT60, XT90, EC3, Tamiya, Traxxas and Deans. OEM/ODM from Dongguan Fozen.',
+    keywords: 'RC charger adapter, RC charging cable, battery charge lead, balance lead, XT90 to EC3 adapter, OEM RC charger cables',
+    intro: 'Fozen manufactures RC charging adapters and battery charge leads that connect almost any battery to your charger. Our lineup includes XT60, XT90, XT30, EC3, EC5, Tamiya, Traxxas and Deans combinations, plus parallel and balance charging cables. Built with flexible silicone wire and secure connectors, every adapter is 100% continuity tested before shipping and available for custom lengths and OEM branding.',
+  },
+  'RC wheel & tire': {
+    title: 'RC Wheels & Tires Wholesale | Crawler Tires & Rims - Fozen',
+    desc: 'Factory-direct RC wheels and tires for 1/8, 1/10, 1/18 and 1/24 crawlers and trucks. Compound tires, beadlock rims and inserts. OEM/ODM from China.',
+    keywords: 'RC tires, RC wheels, RC crawler tires, RC beadlock rims, RC wheel and tire wholesale, OEM RC tires',
+    intro: 'Find the right traction for any terrain with Fozen RC wheels and tires. We supply rubber crawler tires, foam inserts, plastic and metal rims, beadlock wheels and complete mounted sets for 1.3", 1.55", 1.9", 2.2" and larger scales. Multiple tread patterns and rubber compounds are available, with custom molding and private-label packaging supported for OEM/ODM partners.',
+  },
+  'silicone wire': {
+    title: 'RC Silicone Wire Wholesale | 12AWG-24AWG Flexible Battery Wire - Fozen',
+    desc: 'Factory-direct ultra-flexible silicone wire in 12AWG to 24AWG for RC batteries, motors and wiring harnesses. Tinned copper, OEM/ODM from China.',
+    keywords: 'silicone wire, RC silicone wire, 12AWG silicone wire, 14AWG silicone wire, flexible battery wire, tinned copper wire wholesale',
+    intro: 'Fozen supplies high-flex silicone insulated wire built for RC power systems. Available from 12AWG to 24AWG in red, black and custom colors, our wire uses finely stranded tinned copper conductors and heat-resistant silicone jacket that stays supple in cold weather and handles high current with low voltage drop. Supplied on spools or cut to length for hobby shops, battery assemblers and OEM harness makers.',
+  },
+  'SCX24': {
+    title: 'SCX24 Upgrade Parts Wholesale | Axial SCX24 Hop-Ups - Fozen',
+    desc: 'Factory-direct SCX24 upgrade parts: brass axle wideners, metal links, wheels, tires, servo mounts and bodies. Wholesale & OEM/ODM from China.',
+    keywords: 'SCX24 upgrade parts, Axial SCX24 hop ups, SCX24 brass axle wideners, SCX24 wheels and tires, SCX24 parts wholesale, OEM SCX24',
+    intro: 'Take the Axial SCX24 further with Fozen precision upgrade parts. Our SCX24 lineup includes brass axle wideners and weights, CNC aluminum links and shock mounts, portal axle housings, steel gears, wheel hubs, 1.0" wheels and tires, LED lights and body accessories. Designed for direct bolt-on fitment and tested on real crawlers, all parts are available at wholesale prices with OEM/ODM support.',
+  },
+  'TRX4-M Upgrade Part': {
+    title: 'TRX4-M Upgrade Parts Wholesale | Traxxas TRX4-M Hop-Ups - Fozen',
+    desc: 'Factory-direct TRX4-M upgrade parts: brass axle wideners, bearing kits, metal links, wheels and skid plates. Wholesale & OEM/ODM from China.',
+    keywords: 'TRX4-M upgrade parts, Traxxas TRX4M hop ups, TRX4M brass axle wideners, TRX4M bearing kit, TRX4M parts wholesale, OEM TRX4M',
+    intro: 'Build a tougher, more capable Traxxas TRX-4M with Fozen upgrade parts. We produce brass axle wideners, complete bearing kits, CNC aluminum steering and suspension links, skid plates, shock towers, wheel hubs, tires and scale accessories engineered specifically for the 1/18 TRX-4M platform. Backed by in-house CNC machining and strict QC, available wholesale and for custom OEM programs.',
+  },
+  'MN Upgrade parts': {
+    title: 'MN Upgrade Parts Wholesale | MN82 MN78 MN99S Hop-Ups - Fozen',
+    desc: 'Factory-direct MN upgrade parts for MN82, MN78, MN99S and MN scale crawlers: metal axles, links, wheels and bodies. OEM/ODM from China.',
+    keywords: 'MN upgrade parts, MN82 upgrade parts, MN78 metal parts, MN99S hop ups, MN crawler parts wholesale, OEM MN parts',
+    intro: 'Fozen manufactures metal upgrade and spare parts for the popular MN series scale crawlers, including MN82, MN78, MN99S and related models. Our range covers CNC axles and gears, metal suspension links, drive shafts, wheel hubs, tires, bumpers and scale accessories. Precision machined for reliable fitment, offered at factory-direct wholesale rates with OEM/ODM customization.',
+  },
+  'MJX Upgrade parts': {
+    title: 'MJX Upgrade Parts Wholesale | MJX H12 H16 Hyper Go Hop-Ups - Fozen',
+    desc: 'Factory-direct MJX upgrade and spare parts for H12, H16, 14209, 14301 series: metal driveshafts, gears, shocks and bodies. OEM/ODM from China.',
+    keywords: 'MJX upgrade parts, MJX H16 parts, MJX H12 hop ups, MJX Hyper Go spare parts, MJX metal driveshaft, OEM MJX parts',
+    intro: 'Keep MJX Hyper Go buggies and trucks running strong with Fozen upgrade and replacement parts. We supply metal driveshafts, steel gears, aluminum shock towers and shocks, steering linkages, wheel hubs, tires and spare components for MJX H12, H16, 14209, 14301 and related models. Manufactured to consistent tolerances and available for wholesale distribution and OEM/ODM branding.',
+  },
+  'SCX30': {
+    title: 'SCX30 Upgrade Parts & Accessories Wholesale | Fozen',
+    desc: 'Factory-direct SCX30 upgrade parts and accessories: metal links, wheels, tires, brass weights and scale details. Wholesale & OEM/ODM from China.',
+    keywords: 'SCX30 upgrade parts, Axial SCX30 parts, SCX30 hop ups, SCX30 wheels and tires, SCX30 accessories wholesale, OEM SCX30',
+    intro: 'Explore Fozen upgrade parts and accessories for the Axial SCX30 micro crawler. Our growing SCX30 range includes metal suspension links, brass weights, precision wheel hubs, small-scale wheels and tires, LED lights and scale detail parts. Every piece is checked for fitment and durability, and we support wholesale orders as well as OEM/ODM production for RC brands and distributors.',
+  },
+};
+const CAT_FAQ = [
+  ['What is your minimum order quantity (MOQ)?', 'For in-stock items we welcome small trial orders so you can test quality before scaling up. For OEM/ODM custom production, MOQ depends on the part and customization; contact us for a quick quote.'],
+  ['Do you offer OEM / ODM and custom logo or packaging?', 'Yes. With 10 CNC machines, 5 connector production lines and in-house assembly, we support custom logo, color, surface finish, packaging and product development for RC brands and distributors.'],
+  ['How long is the lead time?', 'Stock items usually ship within 3-7 working days. Custom or bulk production typically takes 15-30 days depending on quantity and specification. We confirm the exact schedule on every order.'],
+  ['Do you ship worldwide?', 'Yes. We ship globally via DHL, FedEx, UPS, air freight and sea freight, and can consolidate multiple items into one shipment. Send us your address and we will calculate the best shipping option.'],
+];
+
+/* ---------------- 写页面（注入 SEO 标题/描述/关键词、canonical/og、JSON-LD、GA4） ---------------- */
 function writePage(file, html, seo) {
   const meta = seo || SEO_PAGES[file];
+  const kw = (meta && meta.keywords) ? meta.keywords : SEO_KEYWORDS;
   if (meta) {
     if (meta.title) html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`);
     if (meta.desc) html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(meta.desc)}">`);
   }
-  html = html.replace('</head>', `<meta name="keywords" content="${esc(SEO_KEYWORDS)}">\n</head>`);
+  html = html.replace('</head>', `<meta name="keywords" content="${esc(kw)}">\n</head>`);
   if (siteUrl) {
     const url = siteUrl + '/' + (file === 'index.html' ? '' : file);
     const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
@@ -104,6 +218,47 @@ function writePage(file, html, seo) {
       .filter(Boolean)
       .join('\n');
     html = html.replace('</head>', tags + '\n</head>');
+
+    // JSON-LD 结构化数据：全站 Organization + WebSite，逐页再并入专属节点（Product / CollectionPage / BreadcrumbList 等）
+    const orgLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: settings.siteName || 'Dongguan Fozen Electronics Co.,Ltd',
+      url: siteUrl + '/',
+      logo: siteUrl + '/assets/img/202012181803212bfa64.jpg',
+      email: String(settings.email || '').trim() || undefined,
+      telephone: String(settings.phone || '').trim() || undefined,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'No.8 Xiwang Road, Changan Town, Dongguan City',
+        addressRegion: 'Guangdong',
+        addressCountry: 'CN',
+      },
+    };
+    const siteLd = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: settings.siteName || 'Fozen',
+      url: siteUrl + '/',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: siteUrl + '/products.html?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    };
+    const ldNodes = [orgLd, siteLd].concat((meta && meta.jsonLd) ? meta.jsonLd : []);
+    const ldTag = ldNodes
+      .map((n) => `<script type="application/ld+json">${JSON.stringify(n).replace(/</g, '\\u003c')}</script>`)
+      .join('\n');
+    html = html.replace('</head>', ldTag + '\n</head>');
+  }
+  // GA4 统计代码：在后台「站点设置」填入 G-XXXXXXXXXX 即自动启用
+  const ga4 = String(settings.ga4Id || '').trim();
+  if (/^G-[A-Z0-9]+$/i.test(ga4)) {
+    const ga4Tag =
+      `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(ga4)}"></script>\n` +
+      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(ga4)}');</script>\n`;
+    html = html.replace('</head>', ga4Tag + '</head>');
   }
   // 搜索框改成真正的 GET 表单：提交后带关键词跳到 products.html
   html = html.replace(
@@ -118,13 +273,18 @@ function writePage(file, html, seo) {
     /(<form class="searchbox"[^>]*>[\s\S]*?<button)([^>]*)(>)/,
     '$1$2 type="submit"$3'
   );
+  // 弹窗模式：以 ?fp=1 在内嵌窗口打开时，直接隐藏站点外层导航与页脚，避免闪烁
+  const popupHead =
+    `<script>(function(){if(/[?&]fp=1(?:&|$)/.test(location.search)){document.documentElement.className+=' fp-popup';var s=document.createElement('style');s.textContent='.fp-popup .topbar,.fp-popup .footer,.fp-popup .breadcrumb,.fp-popup .pagebanner{display:none!important}.fp-popup body{background:#fff!important}.fp-popup .detail{padding:14px 0 30px!important}.fp-popup .detail-top{gap:24px!important}.fp-popup .detail-pics .main{height:320px!important}.fp-popup .detail-body{margin-top:28px!important}';document.head.appendChild(s);}})();</script>\n`;
+  html = html.replace('</head>', popupHead + '</head>');
   // 注入表单接口配置 + 表单脚本（所有页面统一带上）
   const formsCfg =
     `<script>window.SITE_FORMS=${JSON.stringify({
       quote: String(settings.formQuote || '').trim(),
       contact: String(settings.formContact || '').trim(),
     })};window.SITE_EMAIL=${JSON.stringify(String(settings.email || ''))};</script>\n` +
-    `<script src="assets/forms.js" defer></script>\n`;
+    `<script src="assets/forms.js" defer></script>\n` +
+    `<script src="assets/popup.js" defer></script>\n`;
   html = html.replace('</body>', formsCfg + '</body>');
   fs.writeFileSync(path.join(DIST, file), html);
 }
@@ -213,10 +373,11 @@ const extraCats = products
   .filter((c, i, a) => a.indexOf(c) === i)
   .sort();
 const sidebarCats = ['all'].concat(CATEGORIES).concat(extraCats);
+const catHref = (c) => (c === 'all' ? 'products.html' : 'cat-' + catSlug(c) + '.html');
 const sidebarHtml = sidebarCats
   .map(
     (c) =>
-      `<a href="products.html#cat=${encodeURIComponent(c)}&page=1" data-cat="${esc(
+      `<a href="${catHref(c)}" data-cat="${esc(
         c
       )}" class="${c === 'all' ? 'active' : ''}">${c === 'all' ? 'All Products' : esc(c)}</a>`
   )
@@ -234,6 +395,146 @@ plist = plist.replace('<!--PAGINATION-->', pagerHtml);
 plist = plist.replace('class="plist-items"', `class="plist-items" data-page-size="${PAGE_SIZE}"`);
 plist = plist.replace('<!--PRODUCTS_GRID-->', cards);
 writePage('products.html', plist);
+
+// 4.5 独立类目静态页：每个类目一个可收录网址，带英文介绍、FAQ、结构化数据与全量产品卡片
+const catPageTpl = fs.readFileSync(path.join(SRC, 'products.html'), 'utf8');
+const catPages = CATEGORIES.slice();
+for (const extra of extraCats) if (catPages.indexOf(extra) === -1) catPages.push(extra);
+
+const catPagerJs = `<script>
+(function(){
+  var grid=document.querySelector('.plist-items'),pager=document.getElementById('pager');
+  if(!grid||!pager)return;
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.plist-card'));
+  var size=9,page=1,pages=Math.max(1,Math.ceil(cards.length/size));
+  function show(n){page=Math.max(1,Math.min(pages,n));
+    cards.forEach(function(c,i){c.style.display=(i>=(page-1)*size&&i<page*size)?'':'none';});
+    var box=pager.querySelector('#pageNumbers'),nums=[];
+    if(pages<=7){for(var i=1;i<=pages;i++)nums.push(i);}
+    else{var s={};[1,pages,page-1,page,page+1].forEach(function(k){if(k>=1&&k<=pages)s[k]=1;});
+      if(page<=3)[2,3,4].forEach(function(k){if(k<=pages)s[k]=1;});
+      if(page>=pages-2)[pages-3,pages-2,pages-1].forEach(function(k){if(k>=1)s[k]=1;});
+      nums=Object.keys(s).map(Number).sort(function(a,b){return a-b;});}
+    if(box)box.innerHTML=nums.map(function(n){return '<a href="#" data-page="'+n+'" class="'+(n===page?'active':'')+'">'+n+'</a>';}).join('');
+    var prev=pager.querySelector('a[data-nav="prev"]'),next=pager.querySelector('a[data-nav="next"]');
+    if(prev)prev.style.visibility=page>1?'':'hidden';
+    if(next)next.style.visibility=page<pages?'':'hidden';
+    var gi=pager.querySelector('input[data-go]');if(gi){gi.max=pages;gi.value=page;}
+  }
+  pager.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-page]');if(a){e.preventDefault();show(Number(a.getAttribute('data-page')));return;}
+    var n=e.target.closest('a[data-nav]');if(n){e.preventDefault();show(page+(n.getAttribute('data-nav')==='next'?1:-1));return;}
+    var g=e.target.closest('button[data-go]');if(g){e.preventDefault();var inp=pager.querySelector('input[data-go]');show(parseInt(inp&&inp.value,10)||1);}
+  });
+  pager.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches('input[data-go]')){e.preventDefault();show(parseInt(e.target.value,10)||1);}});
+  show(1);
+})();
+</script>`;
+
+let catPageCount = 0;
+for (const cat of catPages) {
+  const catProducts = products.filter((p) => (p.category || 'RC Accessories') === cat);
+  const info = CAT_SEO[cat] || {
+    title: cat + ' Wholesale & OEM/ODM | Dongguan Fozen Electronics',
+    desc: 'Factory-direct ' + cat + ' from Dongguan Fozen Electronics, China. Wholesale and OEM/ODM supply for RC hobbyists, distributors and brands.',
+    keywords: cat + ', RC parts wholesale, OEM ODM RC parts, China RC parts manufacturer',
+    intro: 'Dongguan Fozen Electronics supplies ' + cat + ' at factory-direct wholesale prices, with OEM/ODM customization for RC brands and distributors worldwide.',
+  };
+  const slug = catSlug(cat);
+  const file = 'cat-' + slug + '.html';
+  const pageUrl = siteUrl ? siteUrl + '/' + file : '';
+
+  const cardsHtml = catProducts
+    .map(
+      (p) =>
+        `<a class="plist-card" data-cat="${esc(cat)}" href="${p.slug}.html"><div class="pic"><img src="${imgPath(
+          p.cover
+        )}" alt="${esc(p.title)}" loading="lazy"></div><h3>${esc(p.title)}</h3></a>`
+    )
+    .join('');
+  const catSidebar = sidebarCats
+    .map((c) => `<a href="${catHref(c)}" data-cat="${esc(c)}" class="${c === cat ? 'active' : ''}">${c === 'all' ? 'All Products' : esc(c)}</a>`)
+    .join('');
+  const catPagesNum = Math.max(1, Math.ceil(catProducts.length / PAGE_SIZE));
+  const catPager =
+    `<a href="#" data-nav="prev" aria-label="Previous">&lt;</a><span id="pageNumbers"></span>` +
+    `<a href="#" data-nav="next" aria-label="Next">&gt;</a>` +
+    `<span style="border:0;background:none">&nbsp;go to&nbsp;</span>` +
+    `<input type="number" data-go min="1" max="${catPagesNum}" value="1" aria-label="Page number">` +
+    `<button type="button" data-go>Go</button>`;
+  const faqHtml = CAT_FAQ.map(
+    ([q, a]) => `<details style="border:1px solid #eee;padding:12px 16px;margin-bottom:10px;background:#fff"><summary style="cursor:pointer;font-weight:600;color:#1a4b66;font-size:14px">${esc(q)}</summary><p style="margin:10px 0 0;color:#555;font-size:13px;line-height:1.7">${esc(a)}</p></details>`
+  ).join('');
+  const introHtml =
+    `<div style="max-width:960px;margin:0 auto 8px;color:#555;font-size:14px;line-height:1.8">${esc(info.intro)}</div>` +
+    `<div style="max-width:960px;margin:0 auto 26px;font-size:13px;color:#888">Showing <b>${catProducts.length}</b> products in <b>${esc(cat)}</b> · Factory-direct wholesale &amp; OEM/ODM <a href="quote.html" style="color:var(--btn);text-decoration:underline">Request a quote</a></div>`;
+
+  let html = applyTokens(catPageTpl);
+  // 替换 banner
+  html = html.replace(
+    /<section class="pagebanner"><h1>[\s\S]*?<\/h1><\/section>/,
+    `<section class="pagebanner"><h1>${esc(cat)}</h1></section>\n<div class="container breadcrumb"><a href="index.html">Home</a><span>/</span><a href="products.html">Product</a><span>/</span>${esc(cat)}</div>`
+  );
+  html = html.replace('<!--CATEGORIES-->', catSidebar);
+  html = html.replace('<!--PAGINATION-->', catPager);
+  html = html.replace('class="plist-items"', `class="plist-items" data-page-size="${PAGE_SIZE}"`);
+  html = html.replace(
+    '<!--PRODUCTS_GRID-->',
+    introHtml + cardsHtml +
+      `<div style="grid-column:1/-1;margin-top:36px"><h2 style="font-size:18px;color:#1a4b66;margin:0 0 14px">Frequently Asked Questions</h2>${faqHtml}</div>`
+  );
+  // 类目页用独立分页脚本，移除 plist.js 的 cat 筛选逻辑以免冲突
+  html = html.replace('<script src="assets/plist.js" defer></script>', catPagerJs);
+
+  // 结构化数据：CollectionPage + BreadcrumbList + FAQPage
+  let jsonLd = [];
+  if (siteUrl) {
+    jsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: cat,
+        description: info.desc,
+        url: pageUrl,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: catProducts.length,
+          itemListElement: catProducts.slice(0, 50).map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: p.title,
+            url: siteUrl + '/' + p.slug + '.html',
+          })),
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
+          { '@type': 'ListItem', position: 2, name: 'Product', item: siteUrl + '/products.html' },
+          { '@type': 'ListItem', position: 3, name: cat, item: pageUrl },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: CAT_FAQ.map(([q, a]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      },
+    ];
+  }
+  writePage(file, html, {
+    title: info.title,
+    desc: info.desc,
+    keywords: info.keywords,
+    jsonLd: jsonLd,
+  });
+  catPageCount++;
+}
 
 // 5. 产品详情页
 const detailTpl = fs.readFileSync(path.join(TPL, 'detail.html'), 'utf8');
@@ -305,13 +606,40 @@ ${detailJs}`;
     shortName +
     (appendedCat ? '' : ' - ' + catName) +
     '. Factory-direct wholesale & OEM/ODM from Dongguan Fozen Electronics, China. Inquiry welcome.';
-  writePage(p.slug + '.html', html, { desc: detailDesc });
+  const prodJsonLd = [];
+  if (siteUrl) {
+    const pageUrl = siteUrl + '/' + p.slug + '.html';
+    const prodImg = cover ? (/^https?:/.test(cover) ? cover : siteUrl + '/' + cover) : undefined;
+    prodJsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: p.title || 'RC Part',
+      image: prodImg || undefined,
+      description: detailDesc,
+      category: catName,
+      brand: { '@type': 'Brand', name: 'Fozen' },
+      manufacturer: { '@type': 'Organization', name: settings.siteName || 'Dongguan Fozen Electronics Co.,Ltd' },
+      url: pageUrl,
+    });
+    prodJsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Product', item: siteUrl + '/products.html' },
+        { '@type': 'ListItem', position: 3, name: catName, item: siteUrl + '/cat-' + catSlug(catName) + '.html' },
+        { '@type': 'ListItem', position: 4, name: p.title || 'RC Part', item: pageUrl },
+      ],
+    });
+  }
+  writePage(p.slug + '.html', html, { desc: detailDesc, jsonLd: prodJsonLd });
 }
 
 // 6. robots.txt / sitemap.xml（填了 siteUrl 才生成 sitemap）
-const urls = ['index.html', 'products.html', 'about.html', 'oem.html', 'quote.html', 'contact.html', 'news.html'].concat(
-  products.map((p) => p.slug + '.html')
-);
+const catPageFiles = catPages.map((c) => 'cat-' + catSlug(c) + '.html');
+const urls = ['index.html', 'products.html', 'about.html', 'oem.html', 'quote.html', 'contact.html', 'news.html']
+  .concat(catPageFiles)
+  .concat(products.map((p) => p.slug + '.html'));
 fs.writeFileSync(
   path.join(DIST, 'robots.txt'),
   siteUrl
@@ -329,5 +657,5 @@ if (siteUrl) {
   );
 }
 
-console.log(`构建完成：${products.length} 个产品 + ${staticPages.length + 1} 个固定页面 -> dist/`);
+console.log(`构建完成：${products.length} 个产品 + ${staticPages.length + 1} 个固定页面 + ${catPageCount} 个类目页 -> dist/`);
 if (!siteUrl) console.log('提示：data/settings.json 的 siteUrl 为空，未生成 sitemap.xml');
