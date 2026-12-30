@@ -292,7 +292,27 @@ function writePage(file, html, seo) {
       contact: String(settings.formContact || '').trim(),
     })};window.SITE_EMAIL=${JSON.stringify(String(settings.email || ''))};</script>\n` +
     `<script src="assets/forms.js" defer></script>\n`;
-  html = html.replace('</body>', formsCfg + '</body>');
+  // 一级类目 RC Upgrade Part 的二级类目收缩/展开（所有页面统一生效）
+  const sidebarToggleJs = `<script>(function(){
+  var a=document.querySelector('.sidebar a[data-parent-toggle]');
+  var box=document.querySelector('.sidebar [data-subcats]');
+  if(!a||!box)return;
+  var KEY='fozen_subcats_collapsed',collapsed=false;
+  try{collapsed=sessionStorage.getItem(KEY)==='1'}catch(e){}
+  function apply(){
+    box.classList.toggle('collapsed',collapsed);
+    a.classList.toggle('expanded',!collapsed);
+    a.setAttribute('aria-expanded',collapsed?'false':'true');
+  }
+  apply();
+  a.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    collapsed=!collapsed;
+    try{sessionStorage.setItem(KEY,collapsed?'1':'0')}catch(err){}
+    apply();
+  },true);
+})();</script>\n`;
+  html = html.replace('</body>', formsCfg + sidebarToggleJs + '</body>');
   fs.writeFileSync(path.join(DIST, file), html);
 }
 
@@ -384,17 +404,23 @@ const extraCats = products
   .filter((c, i, a) => a.indexOf(c) === i)
   .sort();
 const catHref = (c) => (c === 'all' ? 'products.html' : 'cat-' + catSlug(c) + '.html');
-// 侧栏：9 个一级类目，RC Upgrade Part 下缩进显示 6 个二级类目（与原站一致）
+// 侧栏：9 个一级类目，RC Upgrade Part 带向下箭头，点击可收缩/展开 6 个二级类目
+const parentCount = products.filter((p) => SUB_CATEGORIES.indexOf(p.category) !== -1).length;
 function buildSidebar(activeCat) {
   let out = `<a href="products.html" data-cat="all" class="${activeCat === 'all' ? 'active' : ''}">All Products</a>`;
   for (const c of CATEGORIES) {
     const parentOn = c === PARENT_CAT && SUB_CATEGORIES.indexOf(activeCat) !== -1;
     const cls = [c === activeCat ? 'active' : '', parentOn ? 'parent-active' : ''].filter(Boolean).join(' ');
-    out += `<a href="${catHref(c)}" data-cat="${esc(c)}"${cls ? ` class="${cls}"` : ''}>${esc(c)}</a>`;
     if (c === PARENT_CAT) {
+      out += `<a href="${catHref(c)}" data-cat="${esc(c)}" data-parent-toggle="1" aria-expanded="true" class="${cls ? cls + ' ' : ''}has-sub expanded">${esc(c)}<span class="cat-arrow" aria-hidden="true"></span></a>`;
+      out += `<div class="subcats" data-subcats>`;
       for (const s of SUB_CATEGORIES) {
         out += `<a href="${catHref(s)}" data-cat="${esc(s)}" class="subcat${s === activeCat ? ' active' : ''}">${esc(s)}</a>`;
       }
+      out += `<a href="${catHref(c)}" data-cat="${esc(c)}" class="subcat-all">All RC Upgrade Parts (${parentCount})</a>`;
+      out += `</div>`;
+    } else {
+      out += `<a href="${catHref(c)}" data-cat="${esc(c)}"${cls ? ` class="${cls}"` : ''}>${esc(c)}</a>`;
     }
   }
   for (const e of extraCats) {
