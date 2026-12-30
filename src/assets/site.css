@@ -165,6 +165,11 @@ a{color:inherit;text-decoration:none}
 .sidebar h3{background:var(--deep);color:#fff;font-size:16px;font-weight:700;padding:16px 20px}
 .sidebar a{display:block;padding:15px 20px;font-size:14px;font-weight:600;color:#333;border-bottom:1px solid #f0f0f0;transition:all .2s}
 .sidebar a:hover,.sidebar a.active{color:var(--deep);background:#f7fcfe;font-weight:700}
+.sidebar a.parent-active{color:var(--deep);font-weight:700}
+.sidebar a.subcat{padding-left:36px;font-size:13px;font-weight:600;color:#444;background:#fafbfc;position:relative}
+.sidebar a.subcat::before{content:"";position:absolute;left:20px;top:50%;width:8px;height:8px;margin-top:-4px;border-left:1px solid #b8c4d0;border-bottom:1px solid #b8c4d0;transform:rotate(-45deg)}
+.sidebar a.subcat:hover,.sidebar a.subcat.active{color:var(--deep);background:#f0f7fc;font-weight:700}
+.sidebar a.subcat.active::before{border-color:var(--deep)}
 .plist-items{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .plist-card{border:1px solid #eee;background:#fff;text-align:center;padding:16px 14px;transition:box-shadow .2s;display:block}
 .plist-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08)}
