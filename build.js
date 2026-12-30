@@ -63,7 +63,7 @@ const SEO_PAGES = {
   },
 };
 
-/* 类目与分页设置：类目顺序与原站一致，新增未知类目会自动追加到侧栏末尾 */
+/* 类目与分页设置：与原站一致，9 个一级类目 + RC Upgrade Part 下 6 个二级类目 */
 const CATEGORIES = [
   'Lipo Bag / Fireproof Bag',
   'RC LED Light System',
@@ -74,12 +74,17 @@ const CATEGORIES = [
   'RC Charger Adapter',
   'RC wheel & tire',
   'silicone wire',
+];
+const PARENT_CAT = 'RC Upgrade Part';
+const SUB_CATEGORIES = [
+  'Upgrade Parts',
   'SCX24',
   'TRX4-M Upgrade Part',
   'MN Upgrade parts',
   'MJX Upgrade parts',
   'SCX30',
 ];
+const LEGACY_UPGRADE_CAT = 'RC Upgrade Part'; // 旧产品数据里 90 个通用升级件归在此值，构建时映射为 Upgrade Parts
 const PAGE_SIZE = 9;
 
 /* ---------------- 14 个独立类目页：专属 SEO 文案 + 英文介绍（面向 B2B 采购） ---------------- */
@@ -87,6 +92,7 @@ const CAT_SLUG = {
   'Lipo Bag / Fireproof Bag': 'lipo-bag-fireproof-bag',
   'RC LED Light System': 'rc-led-light-system',
   'RC Upgrade Part': 'rc-upgrade-part',
+  'Upgrade Parts': 'upgrade-parts',
   'RC Tool': 'rc-tool',
   'RC Accessories': 'rc-accessories',
   'RC Connector': 'rc-connector',
@@ -118,6 +124,12 @@ const CAT_SEO = {
   'RC Upgrade Part': {
     title: 'RC Upgrade Parts Wholesale | CNC Aluminum & Brass Hop-Ups - Fozen',
     desc: 'Factory-direct RC upgrade parts: CNC aluminum, brass and alloy hop-ups for crawlers and trucks. 10 CNC machines, wholesale & OEM/ODM from China.',
+    keywords: 'RC upgrade parts, CNC aluminum RC parts, brass RC hop ups, RC metal upgrade parts, RC tuning parts wholesale, OEM RC parts',
+    intro: 'Upgrade performance and durability with Fozen precision CNC RC parts. Backed by 10 in-house CNC machines, we manufacture aluminum, brass and alloy hop-up parts including steering knuckles, axle housings, shock mounts, wheel hubs, skid plates and brackets. Tight tolerances, anodized finishes and strict QC make our parts a reliable choice for RC retailers, distributors and private-label brands.',
+  },
+  'Upgrade Parts': {
+    title: 'RC Upgrade Parts Wholesale | CNC Aluminum & Brass Hop-Ups - Fozen',
+    desc: 'Factory-direct general RC upgrade parts: CNC aluminum, brass and alloy hop-ups for crawlers and trucks. 10 CNC machines, wholesale & OEM/ODM from China.',
     keywords: 'RC upgrade parts, CNC aluminum RC parts, brass RC hop ups, RC metal upgrade parts, RC tuning parts wholesale, OEM RC parts',
     intro: 'Upgrade performance and durability with Fozen precision CNC RC parts. Backed by 10 in-house CNC machines, we manufacture aluminum, brass and alloy hop-up parts including steering knuckles, axle housings, shock mounts, wheel hubs, skid plates and brackets. Tight tolerances, anodized finishes and strict QC make our parts a reliable choice for RC retailers, distributors and private-label brands.',
   },
@@ -293,6 +305,8 @@ function readProducts() {
     .map((f) => {
       const p = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
       p.slug = f.replace(/\.json$/, '');
+      // 兼容旧产品数据：原 RC Upgrade Part 下的通用升级件 -> 新二级类目 Upgrade Parts
+      if ((p.category || '').trim() === LEGACY_UPGRADE_CAT) p.category = 'Upgrade Parts';
       return p;
     })
     .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || String(a.title).localeCompare(String(b.title)));
@@ -366,19 +380,29 @@ const cards = products
   .join('');
 const extraCats = products
   .map((p) => p.category)
-  .filter((c) => c && CATEGORIES.indexOf(c) === -1)
+  .filter((c) => c && CATEGORIES.indexOf(c) === -1 && SUB_CATEGORIES.indexOf(c) === -1)
   .filter((c, i, a) => a.indexOf(c) === i)
   .sort();
-const sidebarCats = ['all'].concat(CATEGORIES).concat(extraCats);
 const catHref = (c) => (c === 'all' ? 'products.html' : 'cat-' + catSlug(c) + '.html');
-const sidebarHtml = sidebarCats
-  .map(
-    (c) =>
-      `<a href="${catHref(c)}" data-cat="${esc(
-        c
-      )}" class="${c === 'all' ? 'active' : ''}">${c === 'all' ? 'All Products' : esc(c)}</a>`
-  )
-  .join('');
+// 侧栏：9 个一级类目，RC Upgrade Part 下缩进显示 6 个二级类目（与原站一致）
+function buildSidebar(activeCat) {
+  let out = `<a href="products.html" data-cat="all" class="${activeCat === 'all' ? 'active' : ''}">All Products</a>`;
+  for (const c of CATEGORIES) {
+    const parentOn = c === PARENT_CAT && SUB_CATEGORIES.indexOf(activeCat) !== -1;
+    const cls = [c === activeCat ? 'active' : '', parentOn ? 'parent-active' : ''].filter(Boolean).join(' ');
+    out += `<a href="${catHref(c)}" data-cat="${esc(c)}"${cls ? ` class="${cls}"` : ''}>${esc(c)}</a>`;
+    if (c === PARENT_CAT) {
+      for (const s of SUB_CATEGORIES) {
+        out += `<a href="${catHref(s)}" data-cat="${esc(s)}" class="subcat${s === activeCat ? ' active' : ''}">${esc(s)}</a>`;
+      }
+    }
+  }
+  for (const e of extraCats) {
+    out += `<a href="${catHref(e)}" data-cat="${esc(e)}" class="${e === activeCat ? 'active' : ''}">${esc(e)}</a>`;
+  }
+  return out;
+}
+const sidebarHtml = buildSidebar('all');
 const pages = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
 const pagerHtml =
   `<a href="#" data-nav="prev" aria-label="Previous">&lt;</a>` +
@@ -395,7 +419,7 @@ writePage('products.html', plist);
 
 // 4.5 独立类目静态页：每个类目一个可收录网址，带英文介绍、FAQ、结构化数据与全量产品卡片
 const catPageTpl = fs.readFileSync(path.join(SRC, 'products.html'), 'utf8');
-const catPages = CATEGORIES.slice();
+const catPages = CATEGORIES.concat(SUB_CATEGORIES);
 for (const extra of extraCats) if (catPages.indexOf(extra) === -1) catPages.push(extra);
 
 const catPagerJs = `<script>
@@ -430,7 +454,11 @@ const catPagerJs = `<script>
 
 let catPageCount = 0;
 for (const cat of catPages) {
-  const catProducts = products.filter((p) => (p.category || 'RC Accessories') === cat);
+  // 父级 RC Upgrade Part 页聚合 6 个二级类目的全部产品，与原站一致
+  const catProducts =
+    cat === PARENT_CAT
+      ? products.filter((p) => SUB_CATEGORIES.indexOf(p.category) !== -1)
+      : products.filter((p) => (p.category || 'RC Accessories') === cat);
   const info = CAT_SEO[cat] || {
     title: cat + ' Wholesale & OEM/ODM | Dongguan Fozen Electronics',
     desc: 'Factory-direct ' + cat + ' from Dongguan Fozen Electronics, China. Wholesale and OEM/ODM supply for RC hobbyists, distributors and brands.',
@@ -440,18 +468,17 @@ for (const cat of catPages) {
   const slug = catSlug(cat);
   const file = 'cat-' + slug + '.html';
   const pageUrl = siteUrl ? siteUrl + '/' + file : '';
+  const isSub = SUB_CATEGORIES.indexOf(cat) !== -1;
 
   const cardsHtml = catProducts
     .map(
       (p) =>
-        `<a class="plist-card" data-cat="${esc(cat)}" href="${p.slug}.html" target="_blank" rel="noopener"><div class="pic"><img src="${imgPath(
+        `<a class="plist-card" data-cat="${esc(p.category || cat)}" href="${p.slug}.html" target="_blank" rel="noopener"><div class="pic"><img src="${imgPath(
           p.cover
         )}" alt="${esc(p.title)}" loading="lazy"></div><h3>${esc(p.title)}</h3></a>`
     )
     .join('');
-  const catSidebar = sidebarCats
-    .map((c) => `<a href="${catHref(c)}" data-cat="${esc(c)}" class="${c === cat ? 'active' : ''}">${c === 'all' ? 'All Products' : esc(c)}</a>`)
-    .join('');
+  const catSidebar = buildSidebar(cat);
   const catPagesNum = Math.max(1, Math.ceil(catProducts.length / PAGE_SIZE));
   const catPager =
     `<a href="#" data-nav="prev" aria-label="Previous">&lt;</a><span id="pageNumbers"></span>` +
@@ -464,9 +491,12 @@ for (const cat of catPages) {
   ).join('');
   let html = applyTokens(catPageTpl);
   // 替换 banner
+  const crumbHtml = isSub
+    ? `<div class="container breadcrumb"><a href="index.html">Home</a><span>/</span><a href="products.html">Product</a><span>/</span><a href="${catHref(PARENT_CAT)}">${esc(PARENT_CAT)}</a><span>/</span>${esc(cat)}</div>`
+    : `<div class="container breadcrumb"><a href="index.html">Home</a><span>/</span><a href="products.html">Product</a><span>/</span>${esc(cat)}</div>`;
   html = html.replace(
     /<section class="pagebanner"><h1>[\s\S]*?<\/h1><\/section>/,
-    `<section class="pagebanner"><h1>${esc(cat)}</h1></section>\n<div class="container breadcrumb"><a href="index.html">Home</a><span>/</span><a href="products.html">Product</a><span>/</span>${esc(cat)}</div>`
+    `<section class="pagebanner"><h1>${esc(cat)}</h1></section>\n${crumbHtml}`
   );
   html = html.replace('<!--CATEGORIES-->', catSidebar);
   html = html.replace('<!--PAGINATION-->', catPager);
@@ -506,7 +536,10 @@ for (const cat of catPages) {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
           { '@type': 'ListItem', position: 2, name: 'Product', item: siteUrl + '/products.html' },
-          { '@type': 'ListItem', position: 3, name: cat, item: pageUrl },
+          ...(isSub
+            ? [{ '@type': 'ListItem', position: 3, name: PARENT_CAT, item: siteUrl + '/' + catHref(PARENT_CAT) }]
+            : []),
+          { '@type': 'ListItem', position: isSub ? 4 : 3, name: cat, item: pageUrl },
         ],
       },
       {
@@ -620,8 +653,11 @@ ${detailJs}`;
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
         { '@type': 'ListItem', position: 2, name: 'Product', item: siteUrl + '/products.html' },
-        { '@type': 'ListItem', position: 3, name: catName, item: siteUrl + '/cat-' + catSlug(catName) + '.html' },
-        { '@type': 'ListItem', position: 4, name: p.title || 'RC Part', item: pageUrl },
+        ...(SUB_CATEGORIES.indexOf(catName) !== -1
+          ? [{ '@type': 'ListItem', position: 3, name: PARENT_CAT, item: siteUrl + '/cat-' + catSlug(PARENT_CAT) + '.html' }]
+          : []),
+        { '@type': 'ListItem', position: SUB_CATEGORIES.indexOf(catName) !== -1 ? 4 : 3, name: catName, item: siteUrl + '/cat-' + catSlug(catName) + '.html' },
+        { '@type': 'ListItem', position: SUB_CATEGORIES.indexOf(catName) !== -1 ? 5 : 4, name: p.title || 'RC Part', item: pageUrl },
       ],
     });
   }

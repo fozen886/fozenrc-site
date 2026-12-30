@@ -28,25 +28,26 @@ content:
         type: number
         default: 50
       - name: category
-        label: 产品类目（决定产品列表页左侧筛选归到哪一类）
+        label: 产品类目（决定产品列表页左侧筛选归到哪一类；RC Upgrade Part 下含 6 个二级类目）
         type: select
-        default: RC Accessories
+        default: Upgrade Parts
         options:
           values:
             - Lipo Bag / Fireproof Bag
             - RC LED Light System
             - RC Upgrade Part
+            - Upgrade Parts
+            - SCX24
+            - TRX4-M Upgrade Part
+            - MN Upgrade parts
+            - MJX Upgrade parts
+            - SCX30
             - RC Tool
             - RC Accessories
             - RC Connector
             - RC Charger Adapter
             - RC wheel & tire
             - silicone wire
-            - SCX24
-            - TRX4-M Upgrade Part
-            - MN Upgrade parts
-            - MJX Upgrade parts
-            - SCX30
       - name: cover
         label: 封面图（首页轮播 + 产品列表用）
         type: image
