@@ -405,7 +405,6 @@ const extraCats = products
   .sort();
 const catHref = (c) => (c === 'all' ? 'products.html' : 'cat-' + catSlug(c) + '.html');
 // 侧栏：9 个一级类目，RC Upgrade Part 带向下箭头，点击可收缩/展开 6 个二级类目
-const parentCount = products.filter((p) => SUB_CATEGORIES.indexOf(p.category) !== -1).length;
 function buildSidebar(activeCat) {
   let out = `<a href="products.html" data-cat="all" class="${activeCat === 'all' ? 'active' : ''}">All Products</a>`;
   for (const c of CATEGORIES) {
@@ -417,7 +416,6 @@ function buildSidebar(activeCat) {
       for (const s of SUB_CATEGORIES) {
         out += `<a href="${catHref(s)}" data-cat="${esc(s)}" class="subcat${s === activeCat ? ' active' : ''}">${esc(s)}</a>`;
       }
-      out += `<a href="${catHref(c)}" data-cat="${esc(c)}" class="subcat-all">All RC Upgrade Parts (${parentCount})</a>`;
       out += `</div>`;
     } else {
       out += `<a href="${catHref(c)}" data-cat="${esc(c)}"${cls ? ` class="${cls}"` : ''}>${esc(c)}</a>`;
